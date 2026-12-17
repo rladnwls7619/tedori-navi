@@ -60,6 +60,9 @@ export const metadata: Metadata = {
   other: {
     "google-adsense-account": ADSENSE_CLIENT,
   },
+  verification: {
+    google: "e9mgrzXkHL-adUvtus18xQO_rPmjOwAqiS6Nm3vF6Zw",
+  },
   formatDetection: {
     telephone: false,
     email: false,
