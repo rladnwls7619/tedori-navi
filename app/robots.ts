@@ -18,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
+    // `host` は Yandex 独自拡張で、Bing の robots.txt テスターではエラー判定になるため出力しない
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
   };
 }
