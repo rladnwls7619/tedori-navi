@@ -27,13 +27,15 @@
 
 /** 社会保険料率（協会けんぽ 東京支部・令和8年度の概算。労使合計と本人負担） */
 export const SOCIAL_INSURANCE_RATES = {
-  /** 健康保険料率（労使合計 9.9% → 本人 4.95%） */
-  health: 0.099,
-  /** 介護保険料率（40〜64歳・労使合計 1.6% → 本人 0.8%） */
-  nursing: 0.016,
+  /** 健康保険料率（協会けんぽ東京支部・令和8年度 労使合計 9.85% → 本人 4.925%） */
+  health: 0.0985,
+  /** 子ども・子育て支援金率（全国一律・令和8年4月分から 0.23% → 本人 0.115%） */
+  childcare: 0.0023,
+  /** 介護保険料率（40〜64歳・全国一律 労使合計 1.62% → 本人 0.81%） */
+  nursing: 0.0162,
   /** 厚生年金保険料率（18.3% → 本人 9.15%） */
   pension: 0.183,
-  /** 雇用保険料率（一般の事業・本人負担 0.5%） */
+  /** 雇用保険料率（一般の事業・令和8年度 本人負担 0.5%） */
   employment: 0.005,
 } as const;
 
@@ -113,6 +115,7 @@ export function marginalIncomeTaxRate(taxableIncome: number): number {
 
 export type SocialInsurance = {
   health: number;
+  childcare: number;
   nursing: number;
   pension: number;
   employment: number;
@@ -124,25 +127,27 @@ export type SocialInsurance = {
 /** 社会保険料（本人負担分）の概算 */
 export function socialInsurance(annualIncome: number, age: number): SocialInsurance {
   if (annualIncome <= 0) {
-    return { health: 0, nursing: 0, pension: 0, employment: 0, total: 0, rate: 0 };
+    return { health: 0, childcare: 0, nursing: 0, pension: 0, employment: 0, total: 0, rate: 0 };
   }
   const healthBase = Math.min(annualIncome, SOCIAL_INSURANCE_CAPS.healthMonthly * 12);
   const pensionBase = Math.min(annualIncome, SOCIAL_INSURANCE_CAPS.pensionMonthly * 12);
   const withNursing = age >= 40 && age < 65;
 
   const health = Math.floor((healthBase * SOCIAL_INSURANCE_RATES.health) / 2);
+  const childcare = Math.floor((healthBase * SOCIAL_INSURANCE_RATES.childcare) / 2);
   const nursing = withNursing ? Math.floor((healthBase * SOCIAL_INSURANCE_RATES.nursing) / 2) : 0;
   const pension = Math.floor((pensionBase * SOCIAL_INSURANCE_RATES.pension) / 2);
   const employment = Math.floor(annualIncome * SOCIAL_INSURANCE_RATES.employment);
 
   return {
     health,
+    childcare,
     nursing,
     pension,
     employment,
-    total: health + nursing + pension + employment,
+    total: health + childcare + nursing + pension + employment,
     rate:
-      (health + nursing) / healthBase +
+      (health + childcare + nursing) / healthBase +
       pension / pensionBase +
       SOCIAL_INSURANCE_RATES.employment,
   };

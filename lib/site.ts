@@ -44,8 +44,16 @@ export const SOURCES = [
     href: "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000159370.html",
   },
   {
-    label: "全国健康保険協会（協会けんぽ）保険料率",
-    href: "https://www.kyoukaikenpo.or.jp/g3/cat320/sb3160/sbb3163/",
+    label: "全国健康保険協会「令和8年度の協会けんぽの保険料率」（東京支部 9.85%・介護1.62%）",
+    href: "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html",
+  },
+  {
+    label: "厚生労働省「令和8年度 雇用保険料率のご案内」（一般の事業・労働者負担0.5%）",
+    href: "https://www.mhlw.go.jp/content/001692566.pdf",
+  },
+  {
+    label: "こども家庭庁「子ども・子育て支援金制度」",
+    href: "https://www.cfa.go.jp/policies/kodomokosodateshienkin",
   },
   {
     label: "総務省「ふるさと納税ポータルサイト」",

@@ -300,11 +300,15 @@ export default function WallSimulator() {
 
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-line bg-white px-4 py-3">
-            <p className="text-[11px] font-bold text-muted">扶養内130万円の手取り</p>
+            <p className="text-[11px] font-bold text-muted">
+              {coverage === "insured" ? "年収130万円の手取り" : "扶養内130万円の手取り"}
+            </p>
             <p className="mt-0.5 text-lg font-black text-navy">{man(analysis.dependentTakeHome, 1)}</p>
           </div>
           <div className="rounded-xl border border-line bg-white px-4 py-3">
-            <p className="text-[11px] font-bold text-muted">130万円を超えた瞬間の手取り変化</p>
+            <p className="text-[11px] font-bold text-muted">
+              {coverage === "insured" ? "130万円前後の手取り変化" : "130万円を超えた瞬間の手取り変化"}
+            </p>
             <p className={`mt-0.5 text-lg font-black ${dropAt130 < 0 ? "text-vermilion" : "text-teal"}`}>
               {signedYen(dropAt130)}
             </p>

@@ -193,7 +193,7 @@ export default function TedoriCalculator() {
                 <Row label="給与所得控除" value={`− ${yen(result.salaryIncomeDeduction)}`} tone="minus" />
                 <Row label="給与所得" value={yen(result.salaryProfit)} strong />
                 <Row
-                  label={`社会保険料（健康保険 ${yen(result.social.health)}／介護 ${yen(result.social.nursing)}／厚生年金 ${yen(result.social.pension)}／雇用 ${yen(result.social.employment)}）`}
+                  label={`社会保険料（健康保険 ${yen(result.social.health)}／子育て支援金 ${yen(result.social.childcare)}／介護 ${yen(result.social.nursing)}／厚生年金 ${yen(result.social.pension)}／雇用 ${yen(result.social.employment)}）`}
                   value={insured ? `− ${yen(result.socialDeduction)}` : "0円"}
                   tone="minus"
                 />
@@ -232,7 +232,7 @@ export default function TedoriCalculator() {
         </div>
 
         <p className="mt-4 text-[11px] leading-relaxed text-muted">
-          ※ 社会保険料は協会けんぽ東京支部・令和8年度の料率（健康保険9.9%・介護保険1.6%・厚生年金18.3%の労使折半、雇用保険0.5%）による概算です。標準報酬月額の上限（健康保険139万円・厚生年金65万円）を反映しています。住民税は所得割10%＋均等割5,000円（東京23区の例）で、自治体独自の非課税限度額や均等割額の違いは反映していません。
+          ※ 社会保険料は協会けんぽ東京支部・令和8年度の料率（健康保険9.85%・子ども・子育て支援金0.23%・介護保険1.62%・厚生年金18.3%の労使折半、雇用保険0.5%）による概算です。標準報酬月額の上限（健康保険139万円・厚生年金65万円）を反映しています。住民税は所得割10%＋均等割5,000円（東京23区の例）で、自治体独自の非課税限度額や均等割額の違いは反映していません。
         </p>
       </div>
     </section>
