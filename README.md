@@ -3,7 +3,7 @@
 2026年（令和8年）税制改正に対応した、日本の **手取り・年収の壁・副業税金・節税** の無料シミュレーターです。
 すべての計算はブラウザ内で完結し、入力した金額がサーバーに送信・保存されることはありません。
 
-公開URL：https://tedori-navi.vercel.app
+公開URL：https://tedori-navi-brown.vercel.app
 
 ## 主な機能
 
@@ -36,7 +36,7 @@ npx tsc --noEmit # 型チェック
 
 | 変数 | 既定値 | 用途 |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `https://tedori-navi.vercel.app` | canonical・sitemap・robots のベースURL |
+| `NEXT_PUBLIC_SITE_URL` | `https://tedori-navi-brown.vercel.app` | canonical・sitemap・robots のベースURL |
 
 ## 2026年（令和8年）制度の反映内容
 

@@ -1,6 +1,6 @@
 export const SITE_NAME = "テドリナビ";
 export const SITE_NAME_EN = "tedori-navi";
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://tedori-navi.vercel.app").replace(
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://tedori-navi-brown.vercel.app").replace(
   /\/$/,
   "",
 );
